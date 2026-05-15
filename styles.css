@@ -1,0 +1,261 @@
+:root{
+  --primary:#e75480;
+  --primary-light:#ffe4ec;
+  --primary-dark:#c7436b;
+
+  --bg:#fff0f5;
+  --card:#ffffff;
+
+  --text:#3a1f28;
+  --muted:#a06a7b;
+
+  --green:#e75480;
+  --red:#e75480;
+  --yellow:#f78fb3;
+
+  --radius:14px;
+  --shadow:0 8px 25px rgba(231,84,128,0.15);
+}
+
+/* RESET */
+*{box-sizing:border-box}
+
+/* BODY */
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background: linear-gradient(135deg, #f48fb1, #ce93d8);
+  color:var(--text);
+}
+
+/* CONTAINER */
+.container{
+  width:min(1100px,92%);
+  margin:40px auto;
+  background:var(--card);
+  padding:25px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  animation:fadeIn .5s ease;
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand-logo{
+  width:50px;
+}
+
+.brand-sub{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* INPUTS */
+input{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #f3c1d1;
+  transition:.2s;
+}
+
+input:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 6px rgba(231,84,128,0.4);
+}
+
+/* BUTTONS */
+/* BASE BUTTON */
+.btn{
+  border:none;
+  padding:10px 15px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  transition: all .3s ease;
+}
+
+/* GLOW EFFECT */
+.btn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background: linear-gradient(135deg, #e75480, #d16ba5, #f78fb3);
+  opacity:0;
+  transition:.4s;
+  z-index:-1;
+}
+
+.btn:hover::before{
+  opacity:1;
+  filter: blur(12px);
+}
+
+/* MAIN BUTTON COLORS */
+.btn-blue,
+.btn-green,
+.btn-red{
+  background: linear-gradient(135deg, #e75480, #d16ba5);
+}
+
+/* HOVER ANIMATION */
+.btn:hover{
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(231,84,128,0.4);
+}
+
+/* CLICK EFFECT */
+.btn:active{
+  transform: scale(.96);
+  box-shadow: 0 5px 12px rgba(231,84,128,0.3);
+}
+
+/* YELLOW BUTTON (SOFT GLOW) */
+.btn-yellow{
+  background:#fbcfe8;
+  color:#7a2e44;
+}
+
+.btn-yellow:hover{
+  box-shadow: 0 10px 25px rgba(247,143,179,0.4);
+}
+
+/* COMPONENT BOX */
+.component-box{
+  background:#fff0f5;
+  border:1px solid #f8c6d8;
+  padding:15px;
+  border-radius:12px;
+  margin-top:20px;
+}
+
+/* COMPONENT HEADER */
+.component-header{
+  display:grid;
+  grid-template-columns:1fr 3fr 1fr;
+  background: linear-gradient(90deg, #e75480, #d16ba5);
+  color:#ffffff;
+  padding:10px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+/* COMPONENT ROW */
+.component-row{
+  display:grid;
+  grid-template-columns:1fr 3fr 1fr;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid #f1b6c8;
+}
+
+.comp-title{
+  text-align:center;
+  font-weight:600;
+}
+
+/* ITEMS */
+.item{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px;
+  background:#ffffff;
+  border-radius:10px;
+  border:1px solid #f3c1d1;
+  margin-bottom:8px;
+  animation:slideIn .3s ease;
+}
+
+.item span{
+  font-weight:600;
+  color:#e75480;
+}
+
+/* TOTAL */
+.comp-total{
+  text-align:center;
+  font-weight:bold;
+  color:var(--primary-dark);
+}
+
+/* TABLE */
+.table-wrap{
+  margin-top:15px;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid #f3c1d1;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  background: linear-gradient(90deg, #e75480, #d16ba5);
+  color:#ffffff;
+}
+
+td,th{
+  padding:10px;
+  text-align:center;
+}
+
+tr:nth-child(even){
+  background:#fff5f8;
+}
+
+tr:hover{
+  background:#ffe4ec;
+}
+
+/* TEXT */
+.average{
+  margin-top:20px;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.section-title{
+  margin-top:25px;
+  font-weight:bold;
+  color:var(--primary);
+  border-bottom:2px solid var(--primary);
+  padding-bottom:5px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideIn{
+  from{opacity:0; transform:translateX(-10px);}
+  to{opacity:1; transform:translateX(0);}
+}
+
+.remove-anim{
+  animation:fadeOut .2s forwards;
+}
+
+@keyframes fadeOut{
+  to{opacity:0; transform:scale(.9);}
+}
